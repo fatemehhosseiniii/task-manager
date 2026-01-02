@@ -1,10 +1,32 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { Module,NestModule,MiddlewareConsumer } from '@nestjs/common';
+import { TaskModule } from './task/task.module';
+import { LoggerMiddleware } from './logger.middleware';
+import { SequelizeModule } from '@nestjs/sequelize';
+import { Task } from './task/models/task.model';
+import { CheckList } from './task/models/checklist.model';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    SequelizeModule.forRoot({
+      dialect: 'mysql',
+      host: 'localhost',
+      port: 3306,
+      username: 'root',
+      password: '123',
+      database: 'crm_nest',
+      autoLoadModels: true,
+      synchronize: true,
+      models: [Task, CheckList],
+    }),
+    TaskModule,
+  ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(LoggerMiddleware)
+      .forRoutes('task');
+  }
+
+}
