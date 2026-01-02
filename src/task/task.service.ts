@@ -25,4 +25,13 @@ export class TaskService {
   async remove(id: number): Promise<void> {
     await this.taskRepository.destroy({ where: { id } });
   }
+
+  async updateStatus(id: number, status: boolean): Promise<TaskModel | null> {
+    const task = await this.taskRepository.findByPk(id);
+    if (!task) {
+      return null;
+    }
+    await this.taskRepository.update({status: status}, { where: { id } });
+    return task;
+  }
 }

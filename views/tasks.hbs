@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لیست تسک‌ها</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>📋 لیست تسک‌ها</h1>
+
+        <!-- فرم افزودن تسک جدید -->
+
+
+        <!-- لیست تسک‌ها -->
+        <div class="tasks-grid">
+            {{#each tasks}}
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">{{this.title}}</div>
+                    <div class="task-header-actions">
+                        <span class="task-priority priority-{{this.priorityLevel}}">{{this.priorityLabel}}</span>
+                        <button class="delete-task-btn" data-task-id="{{this.id}}" onclick="deleteTask(this)" title="حذف تسک">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+                <div class="task-body">
+                    {{this.body}}
+                </div>
+                <div class="task-footer">
+                    {{#if this.status}}
+                    <span class="task-status status-completed">
+                        ✅ انجام شده
+                    </span>
+                    {{else}}
+                    <label class="task-checkbox-label">
+                        <input type="checkbox" class="task-checkbox" data-task-id="{{this.id}}"
+                            onchange="updateTaskStatus(this)">
+                        <span class="task-status status-pending">⏳ در انتظار</span>
+                    </label>
+                    {{/if}}
+                    <span style="color: #999; font-size: 0.9em;">ID: {{this.id}}</span>
+                </div>
+            </div>
+            {{/each}}
+            <div class="task-card add-task-form">
+                <h2 class="form-title">➕ افزودن تسک جدید</h2>
+                <form id="addTaskForm" class="task-form">
+                    <div class="form-group">
+                        <input type="text" id="taskTitle" name="title" class="form-input" required maxlength="80"
+                            placeholder="عنوان تسک را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="taskBody" name="body" class="form-textarea" required
+                            placeholder="توضیحات تسک را وارد کنید"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <select id="taskPriority" name="priority" class="form-select" required>
+                            <option value="1">پایین</option>
+                            <option value="2" selected>متوسط</option>
+                            <option value="3">بالا</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-submit-btn">افزودن تسک</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/tasks.js"></script>
+</body>
+
+</html>
